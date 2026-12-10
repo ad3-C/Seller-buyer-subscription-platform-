@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💎 Jaipur Luxury Real Estate - Seller & Buyer Platform</title>
+<meta name="description" content="Jaipur's premium real estate platform with verified seller dashboard, approval system, and smart inquiry matching.">
+<meta name="keywords" content="Jaipur real estate, seller dashboard, RERA verified, premium properties, luxury homes">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#ffffff;min-height:100vh;padding:15px;color:#333}
+.container{max-width:1600px;margin:0 auto}
+
+/* Date Bar */
+.date-bar{background:#f8f9fa;padding:12px 20px;border-radius:10px;margin-bottom:15px;text-align:center;border:1px solid #e0e0e0}
+.date-bar .date{font-size:1.1rem;font-weight:600;color:#d4af37}
+
+/* Header */
+header{text-align:center;padding:40px 30px;background:#fafafa;border-radius:15px;margin-bottom:25px;border:2px solid #d4af37}
+header h1{font-size:2.5rem;margin-bottom:10px;color:#d4af37;font-weight:600}
+header .tagline{font-size:1rem;color:#666;margin-bottom:8px;font-style:italic}
+header .subtitle{font-size:0.85rem;color:#999;letter-spacing:2px;text-transform:uppercase}
+
+/* Stats */
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-bottom:25px}
+.stat-card{background:#fff;padding:20px;border-radius:10px;text-align:center;border:2px solid #f0f0f0;transition:all 0.3s}
+.stat-card:hover{border-color:#d4af37;transform:translateY(-3px);box-shadow:0 5px 15px rgba(212,175,55,0.2)}
+.stat-card .number{font-size:1.8rem;font-weight:bold;color:#d4af37}
+.stat-card .label{color:#666;font-size:0.75rem;margin-top:5px;text-transform:uppercase}
+
+/* Navigation */
+.main-nav{background:#fff;padding:15px;border-radius:10px;margin-bottom:25px;border:1px solid #e0e0e0;overflow-x:auto}
+.nav-tabs{display:flex;gap:8px;min-width:max-content;flex-wrap:wrap}
+.nav-tab{padding:10px 18px;background:#f8f9fa;color:#333;border-radius:25px;cursor:pointer;transition:all 0.3s;font-size:0.85rem;font-weight:500;border:1px solid #e0e0e0;white-space:nowrap}
+.nav-tab:hover{background:#fff8e1;border-color:#d4af37}
+.nav-tab.active{background:#d4af37;color:#fff;font-weight:600}
+.nav-tab.seller{background:#fff8e1;color:#d4af37;border-color:#d4af37}
+.nav-tab.seller.active{background:#d4af37;color:#fff}
+
+/* Tab Content */
+.tab-content{display:none;animation:fadeIn 0.4s}
+.tab-content.active{display:block}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* Section Cards */
+.section-card{background:#fff;border-radius:15px;padding:25px;margin-bottom:25px;border:1px solid #e0e0e0}
+.section-card h2{color:#d4af37;margin-bottom:20px;font-size:1.5rem;border-bottom:2px solid #f0f0f0;padding-bottom:10px}
+.section-card h3{color:#333;margin:20px 0 12px;font-size:1.1rem}
+
+/* Hero */
+.hero{background:#fff8e1;padding:35px;border-radius:15px;margin-bottom:25px;border:2px solid #d4af37}
+.hero h2{color:#d4af37;font-size:1.8rem;margin-bottom:10px}
+.hero .tagline{font-size:1rem;color:#666;margin-bottom:12px;font-style:italic}
+.hero p{color:#555;line-height:1.7}
+
+/* Seller Auth */
+.auth-container{max-width:500px;margin:30px auto;background:#fff;padding:30px;border-radius:15px;border:2px solid #d4af37}
+.auth-container h2{color:#d4af37;text-align:center;margin-bottom:20px}
+.auth-tabs{display:flex;gap:10px;margin-bottom:20px}
+.auth-tab{flex:1;padding:10px;background:#f8f9fa;border:1px solid #e0e0e0;border-radius:8px;text-align:center;cursor:pointer;transition:all 0.3s}
+.auth-tab.active{background:#d4af37;color:#fff;border-color:#d4af37}
+
+/* Forms */
+.calc-input{margin-bottom:12px}
+.calc-input label{display:block;font-size:0.85rem;color:#555;margin-bottom:5px;font-weight:600}
+.calc-input input,.calc-input select,.calc-input textarea{width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:8px;font-size:0.9rem;background:#fff;color:#333}
+.calc-input input:focus,.calc-input select:focus,.calc-input textarea:focus{outline:none;border-color:#d4af37}
+.calc-input textarea{min-height:80px;resize:vertical;font-family:inherit}
+.calc-input .error{border-color:#dc3545!important}
+.error-msg{color:#dc3545;font-size:0.75rem;margin-top:4px;display:none}
+.error-msg.show{display:block}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-row.full{grid-template-columns:1fr}
+
+/* Buttons */
+.calc-btn{width:100%;padding:12px;background:#d4af37;color:#fff;border:none;border-radius:8px;font-size:0.95rem;font-weight:600;cursor:pointer;margin-top:10px;transition:all 0.3s}
+.calc-btn:hover{background:#b8941f;transform:translateY(-2px)}
+.calc-btn.whatsapp{background:#25D366}
+.calc-btn.call{background:#4facfe}
+.calc-btn.danger{background:#dc3545}
+.calc-btn.success{background:#28a745}
+.calc-btn:disabled{background:#ccc;cursor:not-allowed;transform:none}
+
+/* Subscription Plans */
+.plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:20px}
+.plan-card{background:#fff;padding:25px;border-radius:15px;border:2px solid #e0e0e0;text-align:center;transition:all 0.3s;position:relative}
+.plan-card:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(212,175,55,0.2)}
+.plan-card.popular{border-color:#d4af37;background:#fff8e1}
+.plan-card.popular::before{content:'⭐ MOST POPULAR';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#d4af37;color:#fff;padding:4px 15px;border-radius:20px;font-size:0.7rem;font-weight:bold;letter-spacing:1px}
+.plan-name{font-size:1.3rem;color:#d4af37;font-weight:bold;margin-bottom:10px}
+.plan-price{font-size:2rem;color:#333;font-weight:bold;margin:15px 0}
+.plan-price span{font-size:0.9rem;color:#666;font-weight:normal}
+.plan-features{list-style:none;margin:20px 0;text-align:left}
+.plan-features li{padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:0.88rem;color:#555}
+.plan-features li::before{content:'✓ ';color:#28a745;font-weight:bold}
+.plan-features li.disabled{color:#ccc;text-decoration:line-through}
+.plan-features li.disabled::before{content:'✗ ';color:#dc3545}
+
+/* Seller Dashboard */
+.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-bottom:25px}
+.dash-card{background:#fff;padding:20px;border-radius:10px;border:1px solid #e0e0e0;text-align:center}
+.dash-card .dash-num{font-size:2rem;font-weight:bold;color:#d4af37}
+.dash-card .dash-label{font-size:0.85rem;color:#666;margin-top:5px}
+.dash-card.verified{border-left:4px solid #28a745}
+.dash-card.pending{border-left:4px solid #ffc107}
+.dash-card.rejected{border-left:4px solid #dc3545}
+
+/* Project List */
+.project-list{margin-top:20px}
+.project-item{background:#fff;padding:18px;border-radius:10px;border:1px solid #e0e0e0;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:15px;align-items:center;transition:all 0.3s}
+.project-item:hover{border-color:#d4af37;box-shadow:0 3px 10px rgba(212,175,55,0.15)}
+.project-info h4{color:#333;margin-bottom:5px;font-size:1.05rem}
+.project-info p{color:#666;font-size:0.85rem;margin:3px 0}
+.project-status{padding:6px 14px;border-radius:20px;font-size:0.75rem;font-weight:bold;text-transform:uppercase}
+.status-verified{background:#d4edda;color:#155724}
+.status-pending{background:#fff3cd;color:#856404}
+.status-rejected{background:#f8d7da;color:#721c24}
+.status-draft{background:#e2e3e5;color:#383d41}
+.project-actions{display:flex;gap:8px;margin-top:10px}
+.project-actions button{padding:6px 12px;border:none;border-radius:6px;cursor:pointer;font-size:0.78rem;font-weight:600;transition:all 0.3s}
+
+/* Verified Badge */
+.verified-badge{display:inline-flex;align-items:center;gap:5px;background:#d4edda;color:#155724;padding:4px 10px;border-radius:15px;font-size:0.72rem;font-weight:bold;margin-left:8px}
+.verified-badge::before{content:'✓';background:#28a745;color:#fff;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7rem}
+
+/* Opportunity Cards */
+.opportunity-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:15px;margin-top:20px}
+.opportunity-card{background:#fff;padding:18px;border-radius:10px;border:1px solid #e0e0e0;transition:all 0.3s;position:relative}
+.opportunity-card:hover{border-color:#d4af37;box-shadow:0 5px 15px rgba(212,175,55,0.2);transform:translateY(-3px)}
+.opportunity-card.buy{border-left:4px solid #d4af37}
+.opportunity-card.sell{border-left:4px solid #25D366}
+.opportunity-card h4{color:#333;margin-bottom:8px;font-size:1.05rem;display:flex;align-items:center;flex-wrap:wrap}
+.opportunity-card .opp-meta{font-size:0.82rem;color:#666;margin:4px 0}
+.opportunity-card .opp-budget{font-size:1.25rem;font-weight:bold;color:#d4af37;margin:8px 0}
+.opportunity-card .opp-tags{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.opp-tag{padding:3px 8px;background:#f8f9fa;color:#666;border-radius:12px;font-size:0.7rem;border:1px solid #e0e0e0}
+.opp-tag.hot{background:#ffebee;color:#c62828;border-color:#ef5350}
+.opp-tag.premium{background:#fff8e1;color:#d4af37;border-color:#d4af37}
+.opp-tag.verified{background:#d4edda;color:#155724;border-color:#28a745}
+.seller-info{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #f0f0f0;font-size:0.8rem;color:#666}
+.seller-avatar{width:30px;height:30px;border-radius:50%;background:#d4af37;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:0.85rem}
+.connect-btns{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.connect-btn{flex:1;min-width:70px;padding:8px;border:none;border-radius:6px;cursor:pointer;font-size:0.75rem;font-weight:600;transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#fff}
+.connect-btn.whatsapp{background:#25D366}
+.connect-btn.call{background:#4facfe}
+.connect-btn.meet{background:#d4af37}
+.connect-btn:hover{transform:translateY(-2px);box-shadow:0 3px 10px rgba(0,0,0,0.2)}
+
+/* 8 Key Points */
+.key-points{background:#fff8e1;padding:20px;border-radius:12px;border:1px solid #d4af37;margin:15px 0}
+.key-points h4{color:#d4af37;margin-bottom:12px}
+.key-point{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:0.88rem}
+.key-point:last-child{border-bottom:none}
+.key-point .num{min-width:25px;height:25px;background:#d4af37;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:bold}
+.key-point .text{flex:1;color:#555}
+
+/* Toast */
+.toast-container{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:10px}
+.toast{background:#fff;padding:12px 18px;border-radius:10px;border-left:4px solid #d4af37;box-shadow:0 5px 20px rgba(0,0,0,0.15);min-width:280px;max-width:380px;animation:slideIn 0.4s ease-out;display:flex;align-items:center;gap:10px}
+.toast.success{border-left-color:#28a745}
+.toast.error{border-left-color:#dc3545}
+.toast.info{border-left-color:#4facfe}
+.toast.warning{border-left-color:#ffc107}
+.toast-icon{font-size:1.3rem}
+.toast-content{flex:1}
+.toast-title{color:#333;font-weight:600;font-size:0.88rem;margin-bottom:2px}
+.toast-message{color:#666;font-size:0.8rem}
+.toast-close{background:none;border:none;color:#999;cursor:pointer;font-size:1.1rem}
+@keyframes slideIn{from{transform:translateX(400px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* Info Box */
+.info-box{background:#e3f2fd;padding:15px;border-radius:10px;border-left:4px solid #2196f3;margin:15px 0;font-size:0.88rem;color:#1565c0}
+.info-box.warning{background:#fff3e0;border-color:#ff9800;color:#e65100}
+.info-box.success{background:#e8f5e9;border-color:#4caf50;color:#2e7d32}
+
+/* Footer */
+footer{text-align:center;padding:30px;margin-top:40px;background:#f8f9fa;border-radius:15px;border:1px solid #e0e0e0}
+footer h4{color:#d4af37;margin-bottom:12px;font-size:1.1rem}
+footer p{font-size:0.85rem;margin:6px 0;color:#666}
+.footer-social{display:flex;justify-content:center;gap:12px;margin:15px 0}
+.social-btn{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;text-decoration:none;transition:all 0.3s;border:2px solid #e0e0e0;background:#fff}
+.social-btn.whatsapp{color:#25D366;border-color:#25D366}
+.social-btn.telegram{color:#0088cc;border-color:#0088cc}
+.social-btn.call{color:#4facfe;border-color:#4facfe}
+.social-btn:hover{transform:scale(1.1);box-shadow:0 3px 10px rgba(0,0,0,0.15)}
+
+/* Modal */
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:9998;justify-content:center;align-items:center;padding:20px}
+.modal.active{display:flex}
+.modal-content{background:#fff;border-radius:15px;padding:30px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:15px;right:15px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#999}
+
+/* Responsive */
+@media(max-width:768px){
+header h1{font-size:1.6rem}
+.hero h2{font-size:1.3rem}
+.form-row{grid-template-columns:1fr}
+.plans-grid{grid-template-columns:1fr}
+.project-item{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Date Bar -->
+<div class="date-bar">
+<div class="date" id="liveDate">📅 Loading...</div>
+</div>
+
+<header>
+<h1>💎 Jaipur Luxury Real Estate</h1>
+<p class="tagline">"Where Verified Sellers Meet Premium Buyers"</p>
+<p class="subtitle">Seller Dashboard • Approval System • Smart Matching</p>
+</header>
+
+<div class="stats-bar">
+<div class="stat-card"><div class="number" id="statSellers">247</div><div class="label">Verified Sellers</div></div>
+<div class="stat-card"><div class="number" id="statProjects">1,284</div><div class="label">Approved Projects</div></div>
+<div class="stat-card"><div class="number" id="statInquiries">3,456</div><div class="label">Monthly Inquiries</div></div>
+<div class="stat-card"><div class="number">98%</div><div class="label">Match Rate</div></div>
+<div class="stat-card"><div class="number">4.9★</div><div class="label">Client Rating</div></div>
+<div class="stat-card"><div class="number">100%</div><div class="label">RERA Verified</div></div>
+</div>
+
+<div class="main-nav">
+<div class="nav-tabs">
+<div class="nav-tab seller" data-tab="seller-auth">🏢 Seller Login</div>
+<div class="nav-tab seller" data-tab="seller-dashboard">📊 Seller Dashboard</div>
+<div class="nav-tab seller" data-tab="submit-project">➕ Submit Project</div>
+<div class="nav-tab seller" data-tab="subscriptions">💎 Subscriptions</div>
+<div class="nav-tab active" data-tab="opportunities">🎯 Verified Properties</div>
+<div class="nav-tab" data-tab="inquiry">📨 Inquiry Form</div>
+<div class="nav-tab" data-tab="connect">🤝 Connect</div>
+</div>
+</div>
+
+<!-- ============ SELLER AUTH TAB ============ -->
+<div id="tab-seller-auth" class="tab-content">
+<div class="auth-container">
+<h2>🏢 Seller Portal</h2>
+<div class="auth-tabs">
+<div class="auth-tab active" onclick="switchAuth('login')">Login</div>
+<div class="auth-tab" onclick="switchAuth('signup')">Sign Up</div>
+</div>
+
+<!-- Login Form -->
+<div id="loginForm">
+<div class="calc-input">
+<label>Registered Email / Phone *</label>
+<input type="text" id="loginEmail" placeholder="seller@email.com or +91 XXXXX">
+</div>
+<div class="calc-input">
+<label>Password *</label>
+<input type="password" id="loginPassword" placeholder="Enter password">
+</div>
+<button class="calc-btn" onclick="sellerLogin()">🔐 Login to Dashboard</button>
+<div class="info-box" style="margin-top:15px">
+<strong>🎁 First-Time Sellers:</strong> Get FREE verification for your first 3 projects! No payment required.
+</div>
+</div>
+
+<!-- Signup Form -->
+<div id="signupForm" style="display:none">
+<div class="calc-input">
+<label>Business / Builder Name *</label>
+<input type="text" id="signupBusiness" placeholder="e.g., Mahima Group">
+</div>
+<div class="calc-input">
+<label>Contact Person Name *</label>
+<input type="text" id="signupContact" placeholder="Your Full Name">
+</div>
+<div class="form-row">
+<div class="calc-input">
+<label>Email *</label>
+<input type="email" id="signupEmail" placeholder="seller@email.com">
+</div>
+<div class="calc-input">
+<label>Phone (WhatsApp) *</label>
+<input type="tel" id="signupPhone" placeholder="+91 98765 43210">
+</div>
+</div>
+<div class="calc-input">
+<label>RERA Registration Number *</label>
+<input type="text" id="signupRERA" placeholder="RAJ/P/20XX/XXXXX">
+</div>
+<div class="calc-input">
+<label>Business Type *</label>
+<select id="signupType">
+<option value="builder">Builder / Developer</option>
+<option value="broker">Authorized Broker</option>
+<option value="owner">Direct Owner</option>
+<option value="agent">Channel Partner</option>
+</select>
+</div>
+<div class="calc-input">
+<label>Password *</label>
+<input type="password" id="signupPassword" placeholder="Create strong password">
+</div>
+<div class="calc-input">
+<label>Confirm Password *</label>
+<input type="password" id="signupConfirm" placeholder="Re-enter password">
+</div>
+<button class="calc-btn" onclick="sellerSignup()">📝 Register as Seller</button>
+<div class="info-box warning" style="margin-top:15px">
+<strong>⚠️ Verification Required:</strong> Platform team will verify your RERA credentials within 24-48 hours. Only verified sellers can list projects.
+</div>
+</div>
+</div>
+
+<!-- How It Works -->
+<div class="section-card" style="margin-top:25px">
+<h2>📋 How Seller Platform Works</h2>
+<div class="key-points">
+<h4>🎯 4 Simple Steps to List Your Project</h4>
+<div class="key-point"><div class="num">1</div><div class="text"><strong>Register & Verify:</strong> Sign up with RERA details. Platform verifies your credentials (24-48 hours).</div></div>
+<div class="key-point"><div class="num">2</div><div class="text"><strong>Submit Project:</strong> Fill 8 key points that buyers want to know - RERA number, location, price, amenities, etc.</div></div>
+<div class="key-point"><div class="num">3</div><div class="text"><strong>Platform Approval:</strong> Our team reviews & verifies all information. First 3 projects FREE!</div></div>
+<div class="key-point"><div class="num">4</div><div class="num">4</div><div class="text"><strong>Go Live:</strong> Project appears on platform with "Verified" badge. Receive inquiries directly.</div></div>
+</div>
+
+<h3 style="margin-top:20px">💎 Why Sellers Choose Us?</h3>
+<div class="info-box success">
+✅ <strong>Verified Badge:</strong> Builds trust with buyers<br>
+✅ <strong>Qualified Leads:</strong> Only genuine buyers inquire<br>
+✅ <strong>Direct WhatsApp:</strong> Instant connection with buyers<br>
+✅ <strong>First 3 Projects FREE:</strong> No upfront cost<br>
+✅ <strong>Affordable Subscription:</strong> Starts at just ₹999/month<br>
+✅ <strong>Analytics Dashboard:</strong> Track inquiries & performance
+</div>
+</div>
+</div>
+
+<!-- ============ SELLER DASHBOARD TAB ============ -->
+<div id="tab-seller-dashboard" class="tab-content">
+
+<div id="dashboardLoginRequired">
+<div class="section-card" style="text-align:center;padding:60px 30px">
+<div style="font-size:4rem;margin-bottom:20px">🔐</div>
+<h2>Please Login First</h2>
+<p style="color:#666;margin:15px 0">Login to access your seller dashboard, manage projects, and view inquiries.</p>
+<button class="calc-btn" style="max-width:300px;margin:20px auto" onclick="document.querySelector('[data-tab=seller-auth]').click()">🏢 Go to Login</button>
+</div>
+</div>
+
+<div id="dashboardContent" style="display:none">
+
+<div class="hero">
+<h2>📊 Welcome, <span id="dashSellerName">Seller</span>!</h2>
+<div class="tagline">Manage your projects, track inquiries, and grow your business</div>
+</div>
+
+<!-- Dashboard Stats -->
+<div class="dashboard-grid">
+<div class="dash-card verified">
+<div class="dash-num" id="dashVerified">0</div>
+<div class="dash-label">✅ Verified Projects</div>
+</div>
+<div class="dash-card pending">
+<div class="dash-num" id="dashPending">0</div>
+<div class="dash-label">⏳ Pending Approval</div>
+</div>
+<div class="dash-card">
+<div class="dash-num" id="dashInquiries">0</div>
+<div class="dash-label">📨 Total Inquiries</div>
+</div>
+<div class="dash-card">
+<div class="dash-num" id="dashViews">0</div>
+<div class="dash-label">👁️ Total Views</div>
+</div>
+<div class="dash-card verified">
+<div class="dash-num" id="dashPlan">FREE</div>
+<div class="dash-label">💎 Current Plan</div>
+</div>
+<div class="dash-card">
+<div class="dash-num" id="dashFreeLeft">3</div>
+<div class="dash-label">🎁 Free Projects Left</div>
+</div>
+</div>
+
+<!-- Quick Actions -->
+<div class="section-card">
+<h2>⚡ Quick Actions</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:15px">
+<button class="calc-btn" onclick="document.querySelector('[data-tab=submit-project]').click()">➕ Submit New Project</button>
+<button class="calc-btn success" onclick="showToast('Coming Soon','Inquiries list will appear here','info')">📨 View Inquiries</button>
+<button class="calc-btn" onclick="document.querySelector('[data-tab=subscriptions]').click()">💎 Upgrade Plan</button>
+<button class="calc-btn" style="background:#6c757d" onclick="sellerLogout()">🚪 Logout</button>
+</div>
+</div>
+
+<!-- My Projects -->
+<div class="section-card">
+<h2>🏗️ My Projects</h2>
+<div class="project-list" id="myProjectsList">
+<!-- Dynamic content -->
+</div>
+</div>
+
+<!-- Recent Inquiries -->
+<div class="section-card">
+<h2>📨 Recent Inquiries</h2>
+<div id="sellerInquiries">
+<div style="text-align:center;padding:30px;color:#999">No inquiries yet. Submit your first project to start receiving inquiries!</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ============ SUBMIT PROJECT TAB ============ -->
+<div id="tab-submit-project" class="tab-content">
+
+<div id="submitLoginRequired">
+<div class="section-card" style="text-align:center;padding:60px 30px">
+<div style="font-size:4rem;margin-bottom:20px">🔐</div>
+<h2>Please Login First</h2>
+<p style="color:#666;margin:15px 0">Login to submit your project for platform approval.</p>
+<button class="calc-btn" style="max-width:300px;margin:20px auto" onclick="document.querySelector('[data-tab=seller-auth]').click()">🏢 Go to Login</button>
+</div>
+</div>
+
+<div id="submitProjectContent" style="display:none">
+
+<div class="hero">
+<h2>➕ Submit Your Project</h2>
+<div class="tagline">Fill 8 key points that buyers want to know - get platform verified</div>
+<p>Platform team will review your submission within 24-48 hours. First 3 projects are FREE!</p>
+</div>
+
+<div class="section-card">
+<h2>📝 Project Details - 8 Key Points</h2>
+
+<div class="info-box">
+<strong>💡 Tip:</strong> Complete all 8 points accurately. Verified projects get 3x more inquiries than non-verified ones.
+</div>
+
+<form id="projectForm" onsubmit="return false">
+
+<!-- Point 1: Basic Info -->
+<h3 style="margin-top:20px">📌 Point 1: Basic Information</h3>
+<div class="form-row">
+<div class="calc-input">
+<label>Project Name *</label>
+<input type="text" id="projName" placeholder="e.g., Mahima Meera Heights" required>
+</div>
+<div class="calc-input">
+<label>RERA Registration Number *</label>
+<input type="text" id="projRERA" placeholder="RAJ/P/2026/XXXXX" required>
+</div>
+</div>
+<div class="form-row">
+<div class="calc-input">
+<label>Project Type *</label>
+<select id="projType" required>
+<option value="">Select Type</option>
+<option value="Residential Apartments">Residential Apartments</option>
+<option value="Villas">Villas</option>
+<option value="Plotted Development">Plotted Development</option>
+<option value="Commercial">Commercial</option>
+<option value="Mixed Use">Mixed Use</option>
+<option value="Farmhouse">Farmhouse</option>
+</select>
+</div>
+<div class="calc-input">
+<label>Project Status *</label>
+<select id="projStatus" required>
+<option value="">Select Status</option>
+<option value="New Launch">New Launch</option>
+<option value="Under Construction">Under Construction</option>
+<option value="Ready to Move">Ready to Move</option>
+<option value="Possession Soon">Possession Soon (3-6 months)</option>
+</select>
+</div>
+</div>
+
+<!-- Point 2: Location -->
+<h3>📍 Point 2: Location & Connectivity</h3>
+<div class="form-row">
+<div class="calc-input">
+<label>Location / Area *</label>
+<select id="projLocation" required>
+<option value="">Select Location</option>
+<option value="Jagatpura">Jagatpura (IT Hub)</option>
+<option value="Ajmer Road">Ajmer Road</option>
+<option value="Tonk Road">Tonk Road (Airport)</option>
+<option value="Vaishali Nagar">Vaishali Nagar</option>
+<option value="Mansarovar">Mansarovar</option>
+<option value="C-Scheme">C-Scheme (Premium)</option>
+<option value="Malviya Nagar">Malviya Nagar</option>
+<option value="Sitapura">Sitapura SEZ</option>
+<option value="Delhi Road">Delhi Road</option>
+</select>
+</div>
+<div class="calc-input">
+<label>Exact Address *</label>
+<input type="text" id="projAddress" placeholder="Full address with landmarks" required>
+</div>
+</div>
+<div class="calc-input">
+<label>Key Connectivity (Landmarks) *</label>
+<input type="text" id="projConnectivity" placeholder="e.g., 2km from Jagatpura Railway Station, 5km from IT Park" required>
+</div>
+
+<!-- Point 3: Configuration -->
+<h3>🏠 Point 3: Configuration & Area</h3>
+<div class="form-row">
+<div class="calc-input">
+<label>Configurations Available *</label>
+<input type="text" id="projConfig" placeholder="e.g., 2BHK, 3BHK, 4BHK" required>
+</div>
+<div class="calc-input">
+<label>Carpet Area Range (sqft) *</label>
+<input type="text" id="projArea" placeholder="e.g., 1150 - 2200 sqft" required>
+</div>
+</div>
+<div class="form-row">
+<div class="calc-input">
+<label>Total Units / Plots *</label>
+<input type="number" id="projUnits" placeholder="e.g., 240" required>
+</div>
+<div class="calc-input">
+<label>Total Area (Acres) *</label>
+<input type="number" id="projTotalArea" step="0.01" placeholder="e.g., 5.5" required>
+</div>
+</div>
+
+<!-- Point 4: Pricing -->
+<h3>💰 Point 4: Pricing & Payment Plans</h3>
+<div class="form-row">
+<div class="calc-input">
+<label>Starting Price (₹) *</label>
+<input type="number" id="projStartPrice" placeholder="e.g., 4500000" required>
+</div>
+<div class="calc-input">
+<label>Maximum Price (₹)</label>
+<input type="number" id="projMaxPrice" placeholder="e.g., 12000000">
+</div>
+</div>
+<div class="calc-input">
+<label>Price Per Sqft (₹) *</label>
+<input type="number" id="projPriceSqft" placeholder="e.g., 4500" required>
+</div>
+<div class="calc-input">
+<label>Payment Plan / Offers</label>
+<textarea id="projPayment" placeholder="e.g., 10% booking, 90% on possession. Early bird discount 5%. Home loan available from SBI, HDFC, ICICI."></textarea>
+</div>
+
+<!-- Point 5: Amenities -->
+<h3>🏊 Point 5: Amenities & Features</h3>
+<div class="calc-input">
+<label>Select Amenities (comma separated) *</label>
+<textarea id="projAmenities" placeholder="e.g., Swimming Pool, Gym, Club House, Kids Play Area, Jogging Track, 24x7 Security, Power Backup, Rainwater Harvesting, EV Charging" required></textarea>
+</div>
+
+<!-- Point 6: Possession -->
+<h3>📅 Point 6: Possession Timeline</h3>
+<div class="form-row">
+<div class="calc-input">
+<label>Expected Possession *</label>
+<input type="text" id="projPossession" placeholder="e.g., December 2027" required>
+</div>
+<div class="calc-input">
+<label>Launch Date</label>
+<input type="date" id="projLaunch">
+</div>
+</div>
+
+<!-- Point 7: Builder Info -->
+<h3>🏢 Point 7: Builder Reputation</h3>
+<div class="calc-input">
+<label>Years in Business *</label>
+<input type="number" id="projYears" placeholder="e.g., 15" required>
+</div>
+<div class="calc-input">
+<label>Previous Projects Delivered *</label>
+<textarea id="projPrevious" placeholder="e.g., Mahima Genesis (2020), Mahima Elanza (2022), Mahima Shree (2024) - All delivered on time" required></textarea>
+</div>
+<div class="calc-input">
+<label>USP / Why Choose Us</label>
+<textarea id="projUSP" placeholder="e.g., 100% on-time delivery record, premium specifications, prime location, RERA compliant"></textarea>
+</div>
+
+<!-- Point 8: Legal & Documents -->
+<h3>📋 Point 8: Legal Status & Approvals</h3>
+<div class="calc-input">
+<label>Approvals Received *</label>
+<textarea id="projApprovals" placeholder="e.g., JDA Approved, RERA Registered, Bank Approved (SBI, HDFC, ICICI), Fire NOC, Environment Clearance" required></textarea>
+</div>
+<div class="calc-input">
+<label>Upload Project Brochure (Optional)</label>
+<input type="file" id="projBrochure" accept=".pdf,.jpg,.png">
+</div>
+<div class="calc-input">
+<label>Additional Notes for Platform Team</label>
+<textarea id="projNotes" placeholder="Any special information for verification team..."></textarea>
+</div>
+
+<div class="info-box warning" style="margin-top:20px">
+<strong>⚠️ Important:</strong><br>
+• False information will lead to permanent ban<br>
+• Platform verifies all claims with RERA portal<br>
+• First 3 projects: <strong>FREE verification</strong><br>
+• After 3 projects: Subscription required (₹999/month onwards)
+</div>
+
+<button class="calc-btn success" onclick="submitProject()" style="margin-top:20px;font-size:1.05rem;padding:15px">
+🚀 Submit for Platform Approval
+</button>
+
+</form>
+</div>
+</div>
+</div>
+
+<!-- ============ SUBSCRIPTIONS TAB ============ -->
+<div id="tab-subscriptions" class="tab-content">
+
+<div class="hero">
+<h2>💎 Subscription Plans</h2>
+<div class="tagline">Choose the plan that fits your business - Start FREE, upgrade anytime</div>
+<p>First 3 projects verified FREE. After that, choose a plan to continue listing unlimited projects with premium features.</p>
+</div>
+
+<div class="section-card">
+<h2>📊 Compare Plans</h2>
+
+<div class="plans-grid">
+
+<!-- FREE Plan -->
+<div class="plan-card">
+<div class="plan-name">🎁 FREE Starter</div>
+<div class="plan-price">₹0<span>/first 3 projects</span></div>
+<ul class="plan-features">
+<li>3 Projects FREE Verification</li>
+<li>Platform Verified Badge</li>
+<li>Basic Project Listing</li>
+<li>WhatsApp Connect</li>
+<li>Email Support</li>
+<li class="disabled">Priority Listing</li>
+<li class="disabled">Featured on Homepage</li>
+<li class="disabled">Analytics Dashboard</li>
+<li class="disabled">Dedicated Account Manager</li>
+</ul>
+<button class="calc-btn" disabled>Current Plan (New Sellers)</button>
+</div>
+
+<!-- BASIC Plan -->
+<div class="plan-card">
+<div class="plan-name">🥉 Basic</div>
+<div class="plan-price">₹999<span>/month</span></div>
+<ul class="plan-features">
+<li>Up to 10 Projects</li>
+<li>Platform Verified Badge</li>
+<li>Basic Project Listing</li>
+<li>WhatsApp + Call Connect</li>
+<li>Email + Phone Support</li>
+<li>Basic Analytics</li>
+<li class="disabled">Priority Listing</li>
+<li class="disabled">Featured on Homepage</li>
+<li class="disabled">Dedicated Account Manager</li>
+</ul>
+<button class="calc-btn" onclick="subscribePlan('basic')">Select Basic Plan</button>
+</div>
+
+<!-- PREMIUM Plan -->
+<div class="plan-card popular">
+<div class="plan-name">🥈 Premium</div>
+<div class="plan-price">₹2,499<span>/month</span></div>
+<ul class="plan-features">
+<li>Up to 30 Projects</li>
+<li>Platform Verified Badge</li>
+<li>Enhanced Listing with Photos</li>
+<li>WhatsApp + Call + Meeting</li>
+<li>Priority Support (24/7)</li>
+<li>Advanced Analytics</li>
+<li>Priority Listing in Search</li>
+<li>Featured in Category Pages</li>
+<li class="disabled">Dedicated Account Manager</li>
+</ul>
+<button class="calc-btn" onclick="subscribePlan('premium')">Select Premium Plan</button>
+</div>
+
+<!-- ELITE Plan -->
+<div class="plan-card">
+<div class="plan-name">🥇 Elite</div>
+<div class="plan-price">₹5,999<span>/month</span></div>
+<ul class="plan-features">
+<li>Unlimited Projects</li>
+<li>Platform Verified Badge</li>
+<li>Premium Listing with Virtual Tour</li>
+<li>All Connect Channels</li>
+<li>VIP Support (1-hour response)</li>
+<li>Full Analytics + Reports</li>
+<li>Top Priority in All Searches</li>
+<li>Featured on Homepage</li>
+<li>Dedicated Account Manager</li>
+</ul>
+<button class="calc-btn" onclick="subscribePlan('elite')">Select Elite Plan</button>
+</div>
+
+</div>
+
+<h3 style="margin-top:30px">💳 Payment Options</h3>
+<div class="info-box success">
+<strong>🔒 Secure Payments:</strong> All transactions are 100% secure. Multiple payment options available:
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:15px">
+<div style="padding:15px;background:#f8f9fa;border-radius:10px;text-align:center;border:1px solid #e0e0e0">
+<div style="font-size:2rem">📱</div>
+<div style="font-weight:600;margin-top:5px">UPI</div>
+<div style="font-size:0.8rem;color:#666">GPay, PhonePe, Paytm</div>
+</div>
+<div style="padding:15px;background:#f8f9fa;border-radius:10px;text-align:center;border:1px solid #e0e0e0">
+<div style="font-size:2rem">💳</div>
+<div style="font-weight:600;margin-top:5px">Cards</div>
+<div style="font-size:0.8rem;color:#666">Credit / Debit</div>
+</div>
+<div style="padding:15px;background:#f8f9fa;border-radius:10px;text-align:center;border:1px solid #e0e0e0">
+<div style="font-size:2rem">🏦</div>
+<div style="font-weight:600;margin-top:5px">Net Banking</div>
+<div style="font-size:0.8rem;color:#666">All Major Banks</div>
+</div>
+<div style="padding:15px;background:#f8f9fa;border-radius:10px;text-align:center;border:1px solid #e0e0e0">
+<div style="font-size:2rem">🔗</div>
+<div style="font-weight:600;margin-top:5px">EMI Available</div>
+<div style="font-size:0.8rem;color:#666">3, 6, 12 months</div>
+</div>
+</div>
+
+<h3 style="margin-top:30px">❓ FAQ</h3>
+<div class="info-box">
+<strong>Q: Can I cancel anytime?</strong><br>
+A: Yes, cancel anytime. No lock-in period. Refund for unused days.
+</div>
+<div class="info-box">
+<strong>Q: What happens after FREE period?</strong><br>
+A: Your existing projects remain live. To add new projects, subscribe to any paid plan.
+</div>
+<div class="info-box">
+<strong>Q: Is verification guaranteed?</strong><br>
+A: 98% approval rate. Only incomplete or false submissions are rejected with feedback.
+</div>
+</div>
+</div>
+
+<!-- ============ OPPORTUNITIES TAB ============ -->
+<div id="tab-opportunities" class="tab-content">
+
+<div class="hero">
+<h2>🎯 Verified Properties from Trusted Sellers</h2>
+<div class="tagline">All properties platform-verified with RERA check ✓</div>
+<p>Only approved sellers with verified credentials can list here. Your investment is safe.</p>
+</div>
+
+<div class="section-card">
+<h2>🔥 Latest Verified Projects</h2>
+<div class="opportunity-grid" id="verifiedPropertiesGrid"></div>
+</div>
+</div>
+
+<!-- ============ INQUIRY TAB ============ -->
+<div id="tab-inquiry" class="tab-content">
+
+<div class="hero">
+<h2>📨 Smart Inquiry System</h2>
+<div class="tagline">Tell us what you need - we match you with verified sellers</div>
+<p>All inquiries go directly to verified sellers. No middlemen, no spam.</p>
+</div>
+
+<div class="section-card">
+<h2>🎯 Submit Your Requirement</h2>
+
+<div style="background:#f8f9fa;padding:22px;border-radius:12px;border:1px solid #d4af37;margin:20px 0">
+<h3 style="color:#d4af37;margin-bottom:15px">💎 Buyer Inquiry Form</h3>
+<div class="form-row">
+<div class="calc-input">
+<label>Your Name *</label>
+<input type="text" id="inqName" placeholder="Full Name" required>
+</div>
+<div class="calc-input">
+<label>Phone (WhatsApp) *</label>
+<input type="tel" id="inqPhone" placeholder="+91 98765 43210" required>
+</div>
+</div>
+<div class="form-row">
+<div class="calc-input">
+<label>Budget Range *</label>
+<select id="inqBudget">
+<option value="25-50L">₹25L - ₹50L</option>
+<option value="50L-1Cr" selected>₹50L - ₹1Cr</option>
+<option value="1-2Cr">₹1Cr - ₹2Cr</option>
+<option value="2-5Cr">₹2Cr - ₹5Cr</option>
+<option value="5Cr+">₹5Cr+</option>
+</select>
+</div>
+<div class="calc-input">
+<label>Property Type *</label>
+<select id="inqType">
+<option value="2bhk">2 BHK</option>
+<option value="3bhk" selected>3 BHK</option>
+<option value="4bhk">4 BHK / Villa</option>
+<option value="plot">Plot</option>
+<option value="commercial">Commercial</option>
+</select>
+</div>
+</div>
+<div class="form-row">
+<div class="calc-input">
+<label>Preferred Location *</label>
+<select id="inqLocation">
+<option value="Jagatpura">Jagatpura</option>
+<option value="Ajmer Road">Ajmer Road</option>
+<option value="Tonk Road">Tonk Road</option>
+<option value="C-Scheme">C-Scheme</option>
+<option value="Any">Any Location</option>
+</select>
+</div>
+<div class="calc-input">
+<label>Interested In (Specific Project)</label>
+<select id="inqProject">
+<option value="">-- Any Verified Project --</option>
+<!-- Will be populated dynamically -->
+</select>
+</div>
+</div>
+<div class="calc-input">
+<label>Specific Requirements</label>
+<textarea id="inqRequirements" placeholder="Tell us more about what you're looking for..."></textarea>
+</div>
+<button class="calc-btn" onclick="submitBuyerInquiry()">📨 Submit Inquiry</button>
+<div class="calc-result" id="inqResult" style="display:none;margin-top:15px">
+<div style="color:#28a745;font-weight:bold">✅ Inquiry Submitted!</div>
+<div style="margin-top:10px">🎯 <strong>Matched Sellers:</strong> <span id="inqMatched">0</span></div>
+<div style="margin-top:5px">📞 <strong>Response Time:</strong> &lt; 15 minutes</div>
+<div style="margin-top:10px;padding:10px;background:#e8f5e9;border-radius:6px;font-size:0.88rem">
+💡 Verified sellers will contact you on WhatsApp/Call within 15 minutes.
+</div>
+<div class="connect-btns" style="margin-top:15px">
+<a href="https://wa.me/919876543210" target="_blank" class="connect-btn whatsapp">💬 WhatsApp Us</a>
+<a href="tel:+919876543210" class="connect-btn call">📞 Call Now</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ============ CONNECT TAB ============ -->
+<div id="tab-connect" class="tab-content">
+
+<div class="hero">
+<h2>🤝 Connect With Us</h2>
+<div class="tagline">WhatsApp, Call, or Visit - We're here to help</div>
+</div>
+
+<div class="section-card">
+<h2>📱 Quick Connect</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;margin-top:15px">
+<a href="https://wa.me/919876543210" target="_blank" class="calc-btn whatsapp" style="padding:20px;text-align:center">
+<div style="font-size:2rem">💬</div>
+<div style="margin-top:5px">WhatsApp Chat</div>
+<div style="font-size:0.8rem;opacity:0.9">+91 98765 43210</div>
+</a>
+<a href="tel:+919876543210" class="calc-btn call" style="padding:20px;text-align:center">
+<div style="font-size:2rem">📞</div>
+<div style="margin-top:5px">Call Now</div>
+<div style="font-size:0.8rem;opacity:0.9">+91 98765 43210</div>
+</a>
+<div style="padding:20px;background:#fff8e1;border:2px solid #d4af37;border-radius:10px;text-align:center">
+<div style="font-size:2rem">📍</div>
+<div style="margin-top:5px;font-weight:600">Visit Office</div>
+<div style="font-size:0.85rem;color:#666;margin-top:5px">C-Scheme, Jaipur<br>Mon-Sat: 10AM-7PM</div>
+</div>
+</div>
+
+<div class="info-box" style="margin-top:20px">
+<strong>🕐 Response Times:</strong><br>
+• WhatsApp: &lt; 5 minutes<br>
+• Phone Call: &lt; 15 minutes<br>
+• Email: Within 2 hours<br>
+• Office Visit: Same day appointment
+</div>
+</div>
+</div>
+
+<!-- Footer -->
+<footer>
+<h4>💎 Jaipur Luxury Real Estate</h4>
+<p>"Where Verified Sellers Meet Premium Buyers"</p>
+<div class="footer-social">
+<a href="https://wa.me/919876543210" target="_blank" class="social-btn whatsapp" title="WhatsApp">💬</a>
+<a href="https://t.me/jaipurLuxuryRE" target="_blank" class="social-btn telegram" title="Telegram">📱</a>
+<a href="tel:+919876543210" class="social-btn call" title="Call">📞</a>
+</div>
+<p style="margin-top:12px">📞 +91 98765 43210 | 💬 WhatsApp Same</p>
+<p>📍 Office: C-Scheme, Jaipur, Rajasthan 302001</p>
+<p style="margin-top:12px;font-size:0.72rem;color:#999">© 2026 Jaipur Luxury Real Estate | RERA Registered | All Rights Reserved</p>
+</footer>
+</div>
+
+<script>
+// ============ GLOBAL STATE ============
+let currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+let sellers = JSON.parse(localStorage.getItem('sellers') || '[]');
+let projects = JSON.parse(localStorage.getItem('projects') || '[]');
+let inquiries = JSON.parse(localStorage.getItem('inquiries') || '[]');
+
+const WHATSAPP_NUMBER = '919876543210';
+
+// ============ LIVE DATE ============
+function updateDate(){
+const now = new Date();
+const istOptions = { timeZone: 'Asia/Kolkata', day:'2-digit', month:'long', year:'numeric', weekday:'long' };
+const dateStr = now.toLocaleDateString('en-IN', istOptions);
+document.getElementById('liveDate').textContent = '📅 ' + dateStr;
+}
+setInterval(updateDate, 60000);
+updateDate();
+
+// ============ TOAST ============
+function showToast(title, message, type='info', duration=4000){
+const container = document.getElementById('toastContainer');
+const toast = document.createElement('div');
+toast.className = `toast ${type}`;
+const icons = {success:'✅', error:'❌', info:'ℹ️', warning:'⚠️'};
+toast.innerHTML = `
+<div class="toast-icon">${icons[type]}</div>
+<div class="toast-content">
+<div class="toast-title">${title}</div>
+<div class="toast-message">${message}</div>
+</div>
+<button class="toast-close" onclick="this.parentElement.remove()">×</button>
+`;
+container.appendChild(toast);
+setTimeout(() => {
+toast.style.opacity = '0';
+toast.style.transform = 'translateX(400px)';
+setTimeout(() => toast.remove(), 400);
+}, duration);
+}
+
+// ============ TAB NAVIGATION ============
+document.querySelectorAll('.nav-tab').forEach(tab => {
+tab.addEventListener('click', function(){
+document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+this.classList.add('active');
+document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+window.scrollTo({top:0, behavior:'smooth'});
+});
+});
+
+// ============ AUTH TABS ============
+function switchAuth(type){
+document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+event.target.classList.add('active');
+document.getElementById('loginForm').style.display = type === 'login' ? 'block' : 'none';
+document.getElementById('signupForm').style.display = type === 'signup' ? 'block' : 'none';
+}
+
+// ============ SELLER LOGIN ============
+function sellerLogin(){
+const email = document.getElementById('loginEmail').value.trim();
+const password = document.getElementById('loginPassword').value;
+
+if(!email || !password){
+showToast('Error', 'Please fill all fields', 'error');
+return;
+}
+
+const seller = sellers.find(s => (s.email === email || s.phone === email) && s.password === password);
+
+if(!seller){
+// Demo login
+if(email === 'demo' && password === 'demo'){
+currentUser = {
+id: 'SELLER001',
+business: 'Demo Builder Pvt Ltd',
+contact: 'Demo User',
+email: 'demo@builder.com',
+phone: '+91 9876543210',
+rera: 'RAJ/P/2024/DEMO',
+type: 'builder',
+plan: 'FREE',
+freeProjectsLeft: 3,
+joinDate: new Date().toISOString()
+};
+} else {
+showToast('Error', 'Invalid credentials. Use demo/demo for demo access', 'error');
+return;
+}
+} else {
+currentUser = seller;
+}
+
+localStorage.setItem('currentUser', JSON.stringify(currentUser));
+showToast('✅ Welcome Back!', `Logged in as ${currentUser.business}`, 'success');
+updateDashboardUI();
+document.querySelector('[data-tab="seller-dashboard"]').click();
+}
+
+// ============ SELLER SIGNUP ============
+function sellerSignup(){
+const business = document.getElementById('signupBusiness').value.trim();
+const contact = document.getElementById('signupContact').value.trim();
+const email = document.getElementById('signupEmail').value.trim();
+const phone = document.getElementById('signupPhone').value.trim();
+const rera = document.getElementById('signupRERA').value.trim();
+const type = document.getElementById('signupType').value;
+const password = document.getElementById('signupPassword').value;
+const confirm = document.getElementById('signupConfirm').value;
+
+if(!business || !contact || !email || !phone || !rera || !password){
+showToast('Error', 'Please fill all required fields', 'error');
+return;
+}
+
+if(password !== confirm){
+showToast('Error', 'Passwords do not match', 'error');
+return;
+}
+
+if(password.length < 6){
+showToast('Error', 'Password must be at least 6 characters', 'error');
+return;
+}
+
+if(sellers.find(s => s.email === email)){
+showToast('Error', 'Email already registered', 'error');
+return;
+}
+
+const newSeller = {
+id: 'SELLER' + Date.now(),
+business, contact, email, phone, rera, type, password,
+plan: 'FREE',
+freeProjectsLeft: 3,
+verified: false,
+joinDate: new Date().toISOString(),
+status: 'pending_verification'
+};
+
+sellers.push(newSeller);
+localStorage.setItem('sellers', JSON.stringify(sellers));
+
+showToast('✅ Registration Successful!', 'Our team will verify your RERA details within 24-48 hours. You can login after approval.', 'success', 6000);
+
+// Auto-login
+currentUser = newSeller;
+localStorage.setItem('currentUser', JSON.stringify(currentUser));
+updateDashboardUI();
+
+setTimeout(() => {
+document.querySelector('[data-tab="seller-dashboard"]').click();
+}, 2000);
+}
+
+// ============ LOGOUT ============
+function sellerLogout(){
+if(confirm('Are you sure you want to logout?')){
+currentUser = null;
+localStorage.removeItem('currentUser');
+showToast('👋 Logged Out', 'See you again soon!', 'info');
+updateDashboardUI();
+document.querySelector('[data-tab="seller-auth]').click();
+}
+}
+
+// ============ UPDATE DASHBOARD UI ============
+function updateDashboardUI(){
+const dashLogin = document.getElementById('dashboardLoginRequired');
+const dashContent = document.getElementById('dashboardContent');
+const submitLogin = document.getElementById('submitLoginRequired');
+const submitContent = document.getElementById('submitProjectContent');
+
+if(currentUser){
+dashLogin.style.display = 'none';
+dashContent.style.display = 'block';
+submitLogin.style.display = 'none';
+submitContent.style.display = 'block';
+
+document.getElementById('dashSellerName').textContent = currentUser.business;
+document.getElementById('dashPlan').textContent = currentUser.plan;
+document.getElementById('dashFreeLeft').textContent = currentUser.freeProjectsLeft;
+
+loadSellerProjects();
+} else {
+dashLogin.style.display = 'block';
+dashContent.style.display = 'none';
+submitLogin.style.display = 'block';
+submitContent.style.display = 'none';
+}
+}
+
+// ============ SUBMIT PROJECT ============
+function submitProject(){
+if(!currentUser){
+showToast('Error', 'Please login first', 'error');
+return;
+}
+
+// Get all form values
+const project = {
+id: 'PROJ' + Date.now(),
+sellerId: currentUser.id,
+sellerName: currentUser.business,
+sellerRERA: currentUser.rera,
+name: document.getElementById('projName').value.trim(),
+rera: document.getElementById('projRERA').value.trim(),
+type: document.getElementById('projType').value,
+status: document.getElementById('projStatus').value,
+location: document.getElementById('projLocation').value,
+address: document.getElementById('projAddress').value.trim(),
+connectivity: document.getElementById('projConnectivity').value.trim(),
+config: document.getElementById('projConfig').value.trim(),
+area: document.getElementById('projArea').value.trim(),
+units: document.getElementById('projUnits').value,
+totalArea: document.getElementById('projTotalArea').value,
+startPrice: parseFloat(document.getElementById('projStartPrice').value),
+maxPrice: parseFloat(document.getElementById('projMaxPrice').value) || 0,
+priceSqft: parseFloat(document.getElementById('projPriceSqft').value),
+payment: document.getElementById('projPayment').value,
+amenities: document.getElementById('projAmenities').value,
+possession: document.getElementById('projPossession').value,
+launchDate: document.getElementById('projLaunch').value,
+years: document.getElementById('projYears').value,
+previous: document.getElementById('projPrevious').value,
+usp: document.getElementById('projUSP').value,
+approvals: document.getElementById('projApprovals').value,
+notes: document.getElementById('projNotes').value,
+submitDate: new Date().toISOString(),
+approvalStatus: 'pending',
+verified: false,
+views: 0,
+inquiries: 0
+};
+
+// Validation
+if(!project.name || !project.rera || !project.type || !project.location || !project.startPrice){
+showToast('Error', 'Please fill all required fields (*)', 'error');
+return;
+}
+
+// Check free quota
+if(currentUser.freeProjectsLeft <= 0 && currentUser.plan === 'FREE'){
+showToast('⚠️ Free Quota Exhausted', 'Please upgrade to a paid plan to submit more projects', 'warning');
+document.querySelector('[data-tab="subscriptions"]').click();
+return;
+}
+
+projects.push(project);
+localStorage.setItem('projects', JSON.stringify(projects));
+
+// Decrease free quota if on FREE plan
+if(currentUser.plan === 'FREE'){
+currentUser.freeProjectsLeft--;
+localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+// Update in sellers array too
+const sellerIdx = sellers.findIndex(s => s.id === currentUser.id);
+if(sellerIdx > -1){
+sellers[sellerIdx].freeProjectsLeft = currentUser.freeProjectsLeft;
+localStorage.setItem('sellers', JSON.stringify(sellers));
+}
+}
+
+showToast('✅ Project Submitted!', 'Platform team will review within 24-48 hours. You will be notified via WhatsApp.', 'success', 5000);
+
+// Reset form
+document.getElementById('projectForm').reset();
+
+// Update dashboard
+updateDashboardUI();
+loadVerifiedProperties();
+
+// Redirect to dashboard
+setTimeout(() => {
+document.querySelector('[data-tab="seller-dashboard"]').click();
+}, 1500);
+}
+
+// ============ LOAD SELLER PROJECTS ============
+function loadSellerProjects(){
+if(!currentUser) return;
+
+const myProjects = projects.filter(p => p.sellerId === currentUser.id);
+
+const verified = myProjects.filter(p => p.approvalStatus === 'approved').length;
+const pending = myProjects.filter(p => p.approvalStatus === 'pending').length;
+const totalInquiries = myProjects.reduce((sum, p) => sum + (p.inquiries || 0), 0);
+const totalViews = myProjects.reduce((sum, p) => sum + (p.views || 0), 0);
+
+document.getElementById('dashVerified').textContent = verified;
+document.getElementById('dashPending').textContent = pending;
+document.getElementById('dashInquiries').textContent = totalInquiries;
+document.getElementById('dashViews').textContent = totalViews;
+document.getElementById('dashFreeLeft').textContent = currentUser.freeProjectsLeft;
+document.getElementById('dashPlan').textContent = currentUser.plan;
+
+const list = document.getElementById('myProjectsList');
+
+if(myProjects.length === 0){
+list.innerHTML = '<div style="text-align:center;padding:40px;color:#999"><div style="font-size:3rem;margin-bottom:15px">📋</div><p>No projects yet. Submit your first project!</p><button class="calc-btn" style="max-width:250px;margin:15px auto" onclick="document.querySelector(\'[data-tab=submit-project]\').click()">➕ Submit First Project</button></div>';
+return;
+}
+
+list.innerHTML = myProjects.map(p => {
+const statusClass = {
+'approved': 'status-verified',
+'pending': 'status-pending',
+'rejected': 'status-rejected',
+'draft': 'status-draft'
+}[p.approvalStatus];
+
+const statusText = {
+'approved': '✓ Verified',
+'pending': '⏳ Pending Review',
+'rejected': '✗ Rejected',
+'draft': '📝 Draft'
+}[p.approvalStatus];
+
+return `
+<div class="project-item">
+<div class="project-info">
+<h4>${p.name} ${p.verified ? '<span class="verified-badge">Verified</span>' : ''}</h4>
+<p>📍 ${p.location} | 💰 ${formatCurrency(p.startPrice)}${p.maxPrice ? ' - ' + formatCurrency(p.maxPrice) : ''}</p>
+<p>🏗️ ${p.type} | 📅 ${p.possession || 'N/A'} | 📋 ${p.rera}</p>
+<p>📨 ${p.inquiries || 0} Inquiries | 👁️ ${p.views || 0} Views</p>
+<div class="project-actions">
+<button style="background:#4facfe;color:#fff" onclick="editProject('${p.id}')">✏️ Edit</button>
+<button style="background:#ffc107;color:#333" onclick="viewProject('${p.id}')">👁️ View</button>
+${p.approvalStatus === 'approved' ? `<button style="background:#dc3545;color:#fff" onclick="unlistProject('${p.id}')">🚫 Unlist</button>` : ''}
+</div>
+</div>
+<span class="project-status ${statusClass}">${statusText}</span>
+</div>
+`;
+}).join('');
+}
+
+// ============ PROJECT ACTIONS ============
+function editProject(id){
+const project = projects.find(p => p.id === id);
+if(!project) return;
+
+if(project.approvalStatus === 'approved'){
+showToast('⚠️ Cannot Edit', 'Verified projects cannot be edited. Contact support for changes.', 'warning');
+return;
+}
+
+// Fill form with project data
+document.getElementById('projName').value = project.name;
+document.getElementById('projRERA').value = project.rera;
+document.getElementById('projType').value = project.type;
+document.getElementById('projStatus').value = project.status;
+document.getElementById('projLocation').value = project.location;
+document.getElementById('projAddress').value = project.address;
+document.getElementById('projConnectivity').value = project.connectivity;
+document.getElementById('projConfig').value = project.config;
+document.getElementById('projArea').value = project.area;
+document.getElementById('projUnits').value = project.units;
+document.getElementById('projTotalArea').value = project.totalArea;
+document.getElementById('projStartPrice').value = project.startPrice;
+document.getElementById('projMaxPrice').value = project.maxPrice;
+document.getElementById('projPriceSqft').value = project.priceSqft;
+document.getElementById('projPayment').value = project.payment;
+document.getElementById('projAmenities').value = project.amenities;
+document.getElementById('projPossession').value = project.possession;
+document.getElementById('projYears').value = project.years;
+document.getElementById('projPrevious').value = project.previous;
+document.getElementById('projUSP').value = project.usp;
+document.getElementById('projApprovals').value = project.approvals;
+
+// Remove old project
+projects = projects.filter(p => p.id !== id);
+localStorage.setItem('projects', JSON.stringify(projects));
+
+showToast('📝 Edit Mode', 'Project loaded. Make changes and resubmit.', 'info');
+document.querySelector('[data-tab="submit-project"]').click();
+}
+
+function viewProject(id){
+const project = projects.find(p => p.id === id);
+if(!project) return;
+
+const details = `
+🏢 ${project.name}
+📋 RERA: ${project.rera}
+📍 ${project.location}
+💰 ${formatCurrency(project.startPrice)}
+🏗️ ${project.type} - ${project.status}
+📅 Possession: ${project.possession}
+📨 Inquiries: ${project.inquiries || 0}
+👁️ Views: ${project.views || 0}
+📊 Status: ${project.approvalStatus}
+`;
+alert(details);
+}
+
+function unlistProject(id){
+if(confirm('Are you sure you want to unlist this project?')){
+projects = projects.filter(p => p.id !== id);
+localStorage.setItem('projects', JSON.stringify(projects));
+showToast('🚫 Project Unlisted', 'Project removed from public view', 'info');
+loadSellerProjects();
+loadVerifiedProperties();
+}
+}
+
+// ============ SUBSCRIBE PLAN ============
+function subscribePlan(plan){
+if(!currentUser){
+showToast('Error', 'Please login first', 'error');
+document.querySelector('[data-tab="seller-auth"]').click();
+return;
+}
+
+const plans = {
+basic: {name: 'Basic', price: 999},
+premium: {name: 'Premium', price: 2499},
+elite: {name: 'Elite', price: 5999}
+};
+
+const selected = plans[plan];
+
+if(confirm(`Subscribe to ${selected.name} Plan for ₹${selected.price}/month?\n\nPayment options: UPI, Cards, Net Banking, EMI`)){
+currentUser.plan = selected.name;
+localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+const sellerIdx = sellers.findIndex(s => s.id === currentUser.id);
+if(sellerIdx > -1){
+sellers[sellerIdx].plan = selected.name;
+localStorage.setItem('sellers', JSON.stringify(sellers));
+}
+
+showToast('✅ Subscribed!', `${selected.name} Plan activated. You can now list unlimited projects.`, 'success', 5000);
+updateDashboardUI();
+document.querySelector('[data-tab="seller-dashboard"]').click();
+}
+}
+
+// ============ LOAD VERIFIED PROPERTIES ============
+function loadVerifiedProperties(){
+const verified = projects.filter(p => p.approvalStatus === 'approved');
+const grid = document.getElementById('verifiedPropertiesGrid');
+
+if(verified.length === 0){
+// Show demo properties
+const demoProjects = [
+{id:'DEMO1', name:'Mahima Meera Heights', sellerName:'Mahima Group', verified:true, location:'Jagatpura', type:'Residential Apartments', status:'Ready to Move', config:'2, 3 BHK', area:'1150-1650 sqft', startPrice:4500000, maxPrice:7200000, priceSqft:4500, possession:'Immediate', rera:'RAJ/P/2024/1234', amenities:'Pool, Gym, Club, Security', inquiries:24},
+{id:'DEMO2', name:'Ashiana Umang Phase 3', sellerName:'Ashiana Housing', verified:true, location:'Sitapura', type:'Residential Apartments', status:'Under Construction', config:'2, 3 BHK', area:'1100-1600 sqft', startPrice:4200000, maxPrice:6800000, priceSqft:4200, possession:'Dec 2027', rera:'RAJ/P/2025/5678', amenities:'Senior Living, Pool, Garden', inquiries:18},
+{id:'DEMO3', name:'Landcraft Sky Villas', sellerName:'Landcraft Developers', verified:true, location:'Jagatpura', type:'Villas', status:'New Launch', config:'4 BHK Villas', area:'3000-4500 sqft', startPrice:25000000, maxPrice:45000000, priceSqft:8500, possession:'Dec 2028', rera:'RAJ/P/2026/9012', amenities:'Private Pool, Garden, Smart Home', inquiries:12}
+];
+grid.innerHTML = demoProjects.map(p => renderPropertyCard(p)).join('');
+return;
+}
+
+grid.innerHTML = verified.map(p => renderPropertyCard(p)).join('');
+
+// Populate inquiry dropdown
+const select = document.getElementById('inqProject');
+select.innerHTML = '<option value="">-- Any Verified Project --</option>' +
+verified.map(p => `<option value="${p.id}">${p.name} (${p.location})</option>`).join('');
+}
+
+function renderPropertyCard(p){
+return `
+<div class="opportunity-card buy">
+<h4>
+${p.name}
+${p.verified ? '<span class="verified-badge">Platform Verified</span>' : ''}
+</h4>
+<div class="opp-meta">📍 ${p.location} | 🏗️ ${p.type}</div>
+<div class="opp-meta">🏠 ${p.config} | 📐 ${p.area}</div>
+<div class="opp-budget">${formatCurrency(p.startPrice)}${p.maxPrice ? ' - ' + formatCurrency(p.maxPrice) : ''}</div>
+<div class="opp-meta">📅 Possession: ${p.possession} | ₹${p.priceSqft}/sqft</div>
+<div class="opp-meta">🏊 ${p.amenities || 'Multiple Amenities'}</div>
+<div class="opp-meta">📋 RERA: ${p.rera}</div>
+<div class="opp-tags">
+<span class="opp-tag premium">${p.status}</span>
+<span class="opp-tag hot">🔥 Hot</span>
+${p.verified ? '<span class="opp-tag verified">✓ Verified</span>' : ''}
+</div>
+<div class="seller-info">
+<div class="seller-avatar">${p.sellerName.charAt(0)}</div>
+<div>
+<div style="font-weight:600;color:#333">${p.sellerName}</div>
+<div style="font-size:0.72rem">${p.inquiries || 0} inquiries received</div>
+</div>
+</div>
+<div class="connect-btns">
+<a href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi, I\'m interested in '+p.name+' ('+formatCurrency(p.startPrice)+'). Please share details.')}" target="_blank" class="connect-btn whatsapp">💬 WhatsApp</a>
+<a href="tel:+919876543210" class="connect-btn call">📞 Call</a>
+<button class="connect-btn meet" onclick="quickInquiry('${p.id}')">📨 Inquiry</button>
+</div>
+</div>
+`;
+}
+
+function quickInquiry(projectId){
+const project = projects.find(p => p.id === projectId) || {id: projectId, name: 'Property'};
+document.getElementById('inqProject').value = projectId;
+document.querySelector('[data-tab="inquiry"]').click();
+showToast('📨 Inquiry Form', `Inquiry for ${project.name} pre-selected`, 'info');
+}
+
+// ============ BUYER INQUIRY ============
+function submitBuyerInquiry(){
+const name = document.getElementById('inqName').value.trim();
+const phone = document.getElementById('inqPhone').value.trim();
+
+if(!name || !phone){
+showToast('Error', 'Please fill name and phone', 'error');
+return;
+}
+
+const inquiry = {
+id: 'INQ' + Date.now(),
+name, phone,
+budget: document.getElementById('inqBudget').value,
+type: document.getElementById('inqType').value,
+location: document.getElementById('inqLocation').value,
+projectId: document.getElementById('inqProject').value,
+requirements: document.getElementById('inqRequirements').value,
+timestamp: new Date().toISOString(),
+status: 'new'
+};
+
+inquiries.push(inquiry);
+localStorage.setItem('inquiries', JSON.stringify(inquiries));
+
+// Update project inquiry count
+if(inquiry.projectId){
+const projIdx = projects.findIndex(p => p.id === inquiry.projectId);
+if(projIdx > -1){
+projects[projIdx].inquiries = (projects[projIdx].inquiries || 0) + 1;
+localStorage.setItem('projects', JSON.stringify(projects));
+}
+}
+
+// Count matched sellers
+const matchedSellers = projects.filter(p =>
+p.approvalStatus === 'approved' &&
+(!inquiry.projectId || p.id === inquiry.projectId)
+).length;
+
+document.getElementById('inqMatched').textContent = matchedSellers || 'Multiple';
+document.getElementById('inqResult').style.display = 'block';
+
+showToast('✅ Inquiry Submitted!', `${matchedSellers || 'Multiple'} verified sellers will contact you within 15 minutes`, 'success');
+
+// Reset form
+document.getElementById('inqName').value = '';
+document.getElementById('inqPhone').value = '';
+document.getElementById('inqRequirements').value = '';
+}
+
+// ============ FORMAT CURRENCY ============
+function formatCurrency(num){
+if(!num) return '';
+if(num >= 10000000) return '₹' + (num/10000000).toFixed(2) + ' Cr';
+if(num >= 100000) return '₹' + (num/100000).toFixed(2) + ' Lakh';
+return '₹' + Math.round(num).toLocaleString('en-IN');
+}
+
+// ============ INIT ============
+window.addEventListener('load', () => {
+console.log('💎 Platform Loaded with Seller Dashboard');
+updateDashboardUI();
+loadVerifiedProperties();
+
+// Add some demo approved projects if none exist
+if(projects.length === 0){
+const demoProjects = [
+{id:'DEMO1', name:'Mahima Meera Heights', sellerId:'DEMO_SELLER', sellerName:'Mahima Group', verified:true, location:'Jagatpura', type:'Residential Apartments', status:'Ready to Move', config:'2, 3 BHK', area:'1150-1650 sqft', startPrice:4500000, maxPrice:7200000, priceSqft:4500, possession:'Immediate', rera:'RAJ/P/2024/1234', amenities:'Pool, Gym, Club, Security', inquiries:24, approvalStatus:'approved', views:450},
+{id:'DEMO2', name:'Ashiana Umang Phase 3', sellerId:'DEMO_SELLER', sellerName:'Ashiana Housing', verified:true, location:'Sitapura', type:'Residential Apartments', status:'Under Construction', config:'2, 3 BHK', area:'1100-1600 sqft', startPrice:4200000, maxPrice:6800000, priceSqft:4200, possession:'Dec 2027', rera:'RAJ/P/2025/5678', amenities:'Senior Living, Pool, Garden', inquiries:18, approvalStatus:'approved', views:320},
+{id:'DEMO3', name:'Landcraft Sky Villas', sellerId:'DEMO_SELLER', sellerName:'Landcraft Developers', verified:true, location:'Jagatpura', type:'Villas', status:'New Launch', config:'4 BHK Villas', area:'3000-4500 sqft', startPrice:25000000, maxPrice:45000000, priceSqft:8500, possession:'Dec 2028', rera:'RAJ/P/2026/9012', amenities:'Private Pool, Garden, Smart Home', inquiries:12, approvalStatus:'approved', views:280}
+];
+projects = demoProjects;
+localStorage.setItem('projects', JSON.stringify(projects));
+loadVerifiedProperties();
+}
+
+// Welcome toast
+setTimeout(() => {
+showToast('🎉 Welcome!', 'Jaipur Luxury Real Estate Platform - Verified Sellers Only', 'success', 3000);
+}, 500);
+});
+</script>
+
+</body>
+</html>
